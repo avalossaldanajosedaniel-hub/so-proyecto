@@ -1183,3 +1183,82 @@ Por último, se observó que una política de planificación puede mejorar deter
 - `evidencias/fifo50.txt`
 - `evidencias/sjf50.txt`
 - `evidencias/planificacion.txt`
+
+# Semana 11 — Administración de memoria (Unidad 3)
+
+## Bloque 1: Memoria virtual, memoria real y páginas
+
+### 1. Información general del sistema
+
+Para conocer las características de memoria del equipo ejecuté los comandos `getconf PAGESIZE` y `free -h`.
+
+- Tamaño de página: 4096 bytes (4 KB).
+- Memoria RAM total: 13 GiB.
+- Memoria utilizada al inicio: 2.9 GiB.
+- Memoria disponible al inicio: 10 GiB.
+
+### 2. Medición de memoria del servidor DanyNetwork
+
+Se ejecutó el servidor Java utilizando la política FIFO y una carga de 50 pedidos. Mientras el proceso estaba activo se consultó la información disponible en `/proc/PID/status` y mediante el comando `ps`.
+
+| Métrica | Resultado |
+|---|---:|
+| PID | 24683 |
+| VmSize | 5,820,384 kB |
+| VmRSS | 29,964 kB |
+| VmData | 320,688 kB |
+| VmStk | 132 kB |
+| Threads | 8 |
+| Fallos menores (min_flt) | 4,622 |
+| Fallos mayores (maj_flt) | 0 |
+
+Durante la medición, el sistema registró 3.0 GiB de memoria utilizada y 10 GiB disponibles.
+
+### 3. Diferencia entre memoria virtual y memoria real
+
+El valor de VmSize representa el espacio de memoria virtual que tiene reservado o asignado el proceso. En cambio, VmRSS representa la memoria física que realmente se encuentra residente en RAM.
+
+En nuestro experimento, el servidor presentó 5,820,384 kB de memoria virtual y solamente 29,964 kB de memoria residente.
+
+La relación entre ambos valores es:
+
+5,820,384 / 29,964 = 194.25
+
+Esto significa que el espacio virtual reportado fue aproximadamente 194.25 veces mayor que la memoria residente.
+
+Esta diferencia es normal en Java porque la máquina virtual reserva espacio de direcciones para diferentes áreas de memoria, aunque no todas tengan que estar ocupadas físicamente al mismo tiempo.
+
+### 4. Fallos de página
+
+Durante la ejecución se registraron:
+
+- 4,622 fallos menores (min_flt).
+- 0 fallos mayores (maj_flt).
+
+Los fallos menores ocurren cuando una página puede resolverse sin necesitar una lectura desde el almacenamiento. Los fallos mayores requieren una operación de entrada/salida para obtener la página.
+
+En esta medición no se registraron fallos mayores, por lo que no observamos ese tipo de acceso durante la captura.
+
+### 5. Identificación de las zonas de memoria
+
+| Elemento del programa | Zona de memoria | Explicación |
+|---|---|---|
+| HashMap del catálogo | Heap | Almacena objetos creados dinámicamente durante la ejecución. |
+| Variable local cantidad dentro de vender | Stack | Es una variable local asociada a la ejecución del método. |
+| Constante con el nombre del negocio | Área de datos/constantes | Representa un dato constante del programa. En Java, su ubicación interna depende de cómo se declare y compile. |
+| Pila del trabajador que atiende el pedido 7 | Stack | Cada hilo de ejecución dispone de su propia pila. |
+
+### 6. Evidencia del experimento
+
+Se guardaron los resultados de la medición en:
+
+- `evidencias/memoria.txt`: información de memoria del proceso y del sistema.
+- `evidencias/memoria_servidor.txt`: registro de ejecución del servidor con los 50 pedidos.
+
+### 7. Conclusión
+
+Con esta práctica comprendí que la memoria virtual y la memoria física no representan lo mismo. El proceso Java reportó un espacio virtual considerablemente mayor que la memoria RAM residente que utilizaba durante la medición.
+
+También pude identificar la importancia del heap para almacenar objetos, del stack para administrar las llamadas a métodos y las variables locales, y de las páginas que utiliza el sistema operativo para administrar la memoria.
+
+La medición permitió observar el comportamiento real del servidor DanyNetwork mientras procesaba pedidos concurrentemente mediante dos trabajadores.

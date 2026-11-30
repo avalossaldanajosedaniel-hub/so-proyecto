@@ -1,0 +1,18 @@
+=== MEDICION DE MEMORIA DEL SERVIDOR ===
+PID: 24683
+
+--- Memoria del proceso ---
+VmSize:	 5820384 kB
+VmRSS:	   29964 kB
+VmData:	  320688 kB
+VmStk:	     132 kB
+Threads:	8
+
+--- Fallos de pagina ---
+    PID  MINFL  MAJFL %MEM
+  24683   4622      0  0.2
+
+--- Memoria general del sistema ---
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            13Gi       3.0Gi       9.0Gi        36Mi       1.8Gi        10Gi
+Inter:         2.0Gi          0B       2.0Gi

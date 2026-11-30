@@ -1,0 +1,227 @@
+[16:11:48.459] Politica utilizada: FIFO
+[16:11:48.484] Servidor de DanyNetwork listo. PID 24683
+[16:11:48.485] Inventario cargado desde datos/catalogo.txt
+[16:11:48.485] Formato: ID;PRODUCTO;CANTIDAD
+[16:11:48.492] Recibido pedido 1. Pendientes: 1
+[16:11:48.493] Recibido pedido 2. Pendientes: 1
+[16:11:48.493] Recibido pedido 3. Pendientes: 1
+[16:11:48.493] Recibido pedido 4. Pendientes: 2
+[16:11:48.493] Recibido pedido 5. Pendientes: 3
+[16:11:48.493] Recibido pedido 6. Pendientes: 4
+[16:11:48.493] Recibido pedido 7. Pendientes: 5
+[16:11:48.493] Recibido pedido 8. Pendientes: 6
+[16:11:48.493] Recibido pedido 9. Pendientes: 7
+[16:11:48.494] Recibido pedido 10. Pendientes: 8
+[16:11:48.494] Recibido pedido 11. Pendientes: 9
+[16:11:48.494] Recibido pedido 12. Pendientes: 10
+[16:11:48.494] Recibido pedido 13. Pendientes: 11
+[16:11:48.494] Recibido pedido 14. Pendientes: 12
+[16:11:48.494] Recibido pedido 15. Pendientes: 13
+[16:11:48.494] Recibido pedido 16. Pendientes: 14
+[16:11:48.495] Recibido pedido 17. Pendientes: 15
+[16:11:48.495] Recibido pedido 18. Pendientes: 16
+[16:11:48.495] Recibido pedido 19. Pendientes: 17
+[16:11:48.495] Recibido pedido 20. Pendientes: 18
+[16:11:48.495] Recibido pedido 21. Pendientes: 19
+[16:11:48.495] Recibido pedido 22. Pendientes: 20
+[16:11:48.495] Recibido pedido 23. Pendientes: 21
+[16:11:48.495] Recibido pedido 24. Pendientes: 22
+[16:11:48.495] Recibido pedido 25. Pendientes: 23
+[16:11:48.495] Recibido pedido 26. Pendientes: 24
+[16:11:48.496] Recibido pedido 27. Pendientes: 25
+[16:11:48.496] Recibido pedido 28. Pendientes: 26
+[16:11:48.496] Recibido pedido 29. Pendientes: 27
+[16:11:48.496] Recibido pedido 30. Pendientes: 28
+[16:11:48.496] Recibido pedido 31. Pendientes: 29
+[16:11:48.496] Recibido pedido 32. Pendientes: 30
+[16:11:48.496] Recibido pedido 33. Pendientes: 31
+[16:11:48.496] Recibido pedido 34. Pendientes: 32
+[16:11:48.496] trabajador-2 empieza: 2;Routers;1;PENDIENTE
+[16:11:48.496] trabajador-1 empieza: 1;eliminadores;5;PENDIENTE
+[16:11:48.496] Recibido pedido 35. Pendientes: 33
+[16:11:48.497] Recibido pedido 36. Pendientes: 34
+[16:11:48.497] Recibido pedido 37. Pendientes: 35
+[16:11:48.497] Recibido pedido 38. Pendientes: 36
+[16:11:48.497] Recibido pedido 39. Pendientes: 37
+[16:11:48.497] Recibido pedido 40. Pendientes: 38
+[16:11:48.497] Recibido pedido 41. Pendientes: 39
+[16:11:48.497] Recibido pedido 42. Pendientes: 40
+[16:11:48.497] Recibido pedido 43. Pendientes: 41
+[16:11:48.497] Recibido pedido 44. Pendientes: 42
+[16:11:48.497] Recibido pedido 45. Pendientes: 43
+[16:11:48.498] Recibido pedido 46. Pendientes: 44
+[16:11:48.498] Recibido pedido 47. Pendientes: 45
+[16:11:48.498] Recibido pedido 48. Pendientes: 46
+[16:11:48.498] Recibido pedido 49. Pendientes: 47
+[16:11:48.498] Recibido pedido 50. Pendientes: 48
+[16:11:48.699] trabajador-2 proceso: 2;Routers;1;CONFIRMADO
+[16:11:48.700] trabajador-2 termino
+[16:11:48.700] trabajador-2 empieza: 3;eliminadores;4;PENDIENTE
+[16:11:49.498] trabajador-1 proceso: 1;eliminadores;5;CONFIRMADO
+[16:11:49.499] trabajador-1 termino
+[16:11:49.499] trabajador-1 empieza: 4;eliminadores;5;PENDIENTE
+[16:11:49.502] trabajador-2 proceso: 3;eliminadores;4;CONFIRMADO
+[16:11:49.502] trabajador-2 termino
+[16:11:49.502] trabajador-2 empieza: 5;switches;1;PENDIENTE
+[16:11:49.704] trabajador-2 proceso: 5;switches;1;CONFIRMADO
+[16:11:49.705] trabajador-2 termino
+[16:11:49.705] trabajador-2 empieza: 6;camaras;3;PENDIENTE
+[16:11:50.306] trabajador-2 proceso: 6;camaras;3;CONFIRMADO
+[16:11:50.307] trabajador-2 termino
+[16:11:50.307] trabajador-2 empieza: 7;conectores rj45;3;PENDIENTE
+[16:11:50.499] trabajador-1 proceso: 4;eliminadores;5;RECHAZADO
+[16:11:50.500] trabajador-1 termino
+[16:11:50.500] trabajador-1 empieza: 8;poe;5;PENDIENTE
+[16:11:50.908] trabajador-2 proceso: 7;conectores rj45;3;CONFIRMADO
+[16:11:50.909] trabajador-2 termino
+[16:11:50.909] trabajador-2 empieza: 9;conectores rj45;5;PENDIENTE
+[16:11:51.500] trabajador-1 proceso: 8;poe;5;RECHAZADO
+[16:11:51.500] trabajador-1 termino
+[16:11:51.501] trabajador-1 empieza: 10;eliminadores;5;PENDIENTE
+[16:11:51.910] trabajador-2 proceso: 9;conectores rj45;5;CONFIRMADO
+[16:11:51.911] trabajador-2 termino
+[16:11:51.911] trabajador-2 empieza: 11;Routers;4;PENDIENTE
+[16:11:52.501] trabajador-1 proceso: 10;eliminadores;5;RECHAZADO
+[16:11:52.501] trabajador-1 termino
+[16:11:52.502] trabajador-1 empieza: 12;Routers;2;PENDIENTE
+[16:11:52.712] trabajador-2 proceso: 11;Routers;4;CONFIRMADO
+[16:11:52.713] trabajador-2 termino
+[16:11:52.713] trabajador-2 empieza: 13;ponchadoras;1;PENDIENTE
+[16:11:52.902] trabajador-1 proceso: 12;Routers;2;RECHAZADO
+[16:11:52.903] trabajador-1 termino
+[16:11:52.903] trabajador-1 empieza: 14;Cable de red;4;PENDIENTE
+[16:11:52.915] trabajador-2 proceso: 13;ponchadoras;1;CONFIRMADO
+[16:11:52.915] trabajador-2 termino
+[16:11:52.915] trabajador-2 empieza: 15;ponchadoras;2;PENDIENTE
+[16:11:53.317] trabajador-2 proceso: 15;ponchadoras;2;CONFIRMADO
+[16:11:53.317] trabajador-2 termino
+[16:11:53.317] trabajador-2 empieza: 16;Cable de red;2;PENDIENTE
+[16:11:53.703] trabajador-1 proceso: 14;Cable de red;4;RECHAZADO
+[16:11:53.703] trabajador-1 termino
+[16:11:53.703] trabajador-1 empieza: 17;ponchadoras;1;PENDIENTE
+[16:11:53.718] trabajador-2 proceso: 16;Cable de red;2;CONFIRMADO
+[16:11:53.719] trabajador-2 termino
+[16:11:53.719] trabajador-2 empieza: 18;ponchadoras;1;PENDIENTE
+[16:11:53.905] trabajador-1 proceso: 17;ponchadoras;1;CONFIRMADO
+[16:11:53.905] trabajador-1 termino
+[16:11:53.905] trabajador-1 empieza: 19;Cable de red;5;PENDIENTE
+[16:11:53.920] trabajador-2 proceso: 18;ponchadoras;1;CONFIRMADO
+[16:11:53.920] trabajador-2 termino
+[16:11:53.920] trabajador-2 empieza: 20;Routers;1;PENDIENTE
+[16:11:54.121] trabajador-2 proceso: 20;Routers;1;CONFIRMADO
+[16:11:54.122] trabajador-2 termino
+[16:11:54.122] trabajador-2 empieza: 21;Cable de red;3;PENDIENTE
+[16:11:54.722] trabajador-2 proceso: 21;Cable de red;3;RECHAZADO
+[16:11:54.722] trabajador-2 termino
+[16:11:54.723] trabajador-2 empieza: 22;ponchadoras;5;PENDIENTE
+[16:11:54.905] trabajador-1 proceso: 19;Cable de red;5;RECHAZADO
+[16:11:54.906] trabajador-1 termino
+[16:11:54.906] trabajador-1 empieza: 23;ponchadoras;2;PENDIENTE
+[16:11:55.307] trabajador-1 proceso: 23;ponchadoras;2;CONFIRMADO
+[16:11:55.307] trabajador-1 termino
+[16:11:55.308] trabajador-1 empieza: 24;switches;1;PENDIENTE
+[16:11:55.509] trabajador-1 proceso: 24;switches;1;CONFIRMADO
+[16:11:55.509] trabajador-1 termino
+[16:11:55.509] trabajador-1 empieza: 25;switches;2;PENDIENTE
+[16:11:55.724] trabajador-2 proceso: 22;ponchadoras;5;CONFIRMADO
+[16:11:55.724] trabajador-2 termino
+[16:11:55.725] trabajador-2 empieza: 26;poe;3;PENDIENTE
+[16:11:55.911] trabajador-1 proceso: 25;switches;2;CONFIRMADO
+[16:11:55.911] trabajador-1 termino
+[16:11:55.911] trabajador-1 empieza: 27;conectores rj45;3;PENDIENTE
+[16:11:56.326] trabajador-2 proceso: 26;poe;3;CONFIRMADO
+[16:11:56.326] trabajador-2 termino
+[16:11:56.327] trabajador-2 empieza: 28;ponchadoras;1;PENDIENTE
+[16:11:56.512] trabajador-1 proceso: 27;conectores rj45;3;RECHAZADO
+[16:11:56.512] trabajador-1 termino
+[16:11:56.512] trabajador-1 empieza: 29;eliminadores;2;PENDIENTE
+[16:11:56.528] trabajador-2 proceso: 28;ponchadoras;1;CONFIRMADO
+[16:11:56.528] trabajador-2 termino
+[16:11:56.528] trabajador-2 empieza: 30;switches;4;PENDIENTE
+[16:11:56.914] trabajador-1 proceso: 29;eliminadores;2;CONFIRMADO
+[16:11:56.914] trabajador-1 termino
+[16:11:56.914] trabajador-1 empieza: 31;eliminadores;3;PENDIENTE
+[16:11:57.330] trabajador-2 proceso: 30;switches;4;CONFIRMADO
+[16:11:57.330] trabajador-2 termino
+[16:11:57.330] trabajador-2 empieza: 32;ponchadoras;5;PENDIENTE
+[16:11:57.514] trabajador-1 proceso: 31;eliminadores;3;RECHAZADO
+[16:11:57.514] trabajador-1 termino
+[16:11:57.515] trabajador-1 empieza: 33;Routers;1;PENDIENTE
+[16:11:57.715] trabajador-1 proceso: 33;Routers;1;RECHAZADO
+[16:11:57.715] trabajador-1 termino
+[16:11:57.715] trabajador-1 empieza: 34;ponchadoras;4;PENDIENTE
+[16:11:58.330] trabajador-2 proceso: 32;ponchadoras;5;RECHAZADO
+[16:11:58.330] trabajador-2 termino
+[16:11:58.330] trabajador-2 empieza: 35;conectores rj45;3;PENDIENTE
+[16:11:58.515] trabajador-1 proceso: 34;ponchadoras;4;RECHAZADO
+[16:11:58.516] trabajador-1 termino
+[16:11:58.516] trabajador-1 empieza: 36;Routers;5;PENDIENTE
+[16:11:58.931] trabajador-2 proceso: 35;conectores rj45;3;RECHAZADO
+[16:11:58.931] trabajador-2 termino
+[16:11:58.931] trabajador-2 empieza: 37;conectores rj45;2;PENDIENTE
+[16:11:59.332] trabajador-2 proceso: 37;conectores rj45;2;RECHAZADO
+[16:11:59.332] trabajador-2 termino
+[16:11:59.332] trabajador-2 empieza: 38;poe;5;PENDIENTE
+[16:11:59.516] trabajador-1 proceso: 36;Routers;5;RECHAZADO
+[16:11:59.516] trabajador-1 termino
+[16:11:59.517] trabajador-1 empieza: 39;poe;2;PENDIENTE
+[16:11:59.917] trabajador-1 proceso: 39;poe;2;RECHAZADO
+[16:11:59.917] trabajador-1 termino
+[16:11:59.917] trabajador-1 empieza: 40;Cable de red;1;PENDIENTE
+[16:12:00.118] trabajador-1 proceso: 40;Cable de red;1;RECHAZADO
+[16:12:00.118] trabajador-1 termino
+[16:12:00.118] trabajador-1 empieza: 41;poe;5;PENDIENTE
+[16:12:00.332] trabajador-2 proceso: 38;poe;5;RECHAZADO
+[16:12:00.333] trabajador-2 termino
+[16:12:00.333] trabajador-2 empieza: 42;camaras;4;PENDIENTE
+[16:12:01.119] trabajador-1 proceso: 41;poe;5;RECHAZADO
+[16:12:01.119] trabajador-1 termino
+[16:12:01.119] trabajador-1 empieza: 43;poe;4;PENDIENTE
+[16:12:01.133] trabajador-2 proceso: 42;camaras;4;RECHAZADO
+[16:12:01.134] trabajador-2 termino
+[16:12:01.134] trabajador-2 empieza: 44;switches;2;PENDIENTE
+[16:12:01.535] trabajador-2 proceso: 44;switches;2;CONFIRMADO
+[16:12:01.535] trabajador-2 termino
+[16:12:01.536] trabajador-2 empieza: 45;switches;4;PENDIENTE
+[16:12:01.920] trabajador-1 proceso: 43;poe;4;RECHAZADO
+[16:12:01.920] trabajador-1 termino
+[16:12:01.920] trabajador-1 empieza: 46;switches;4;PENDIENTE
+[16:12:02.336] trabajador-2 proceso: 45;switches;4;RECHAZADO
+[16:12:02.336] trabajador-2 termino
+[16:12:02.336] trabajador-2 empieza: 47;switches;4;PENDIENTE
+[16:12:02.720] trabajador-1 proceso: 46;switches;4;RECHAZADO
+[16:12:02.721] trabajador-1 termino
+[16:12:02.721] trabajador-1 empieza: 48;poe;4;PENDIENTE
+[16:12:03.137] trabajador-2 proceso: 47;switches;4;RECHAZADO
+[16:12:03.137] trabajador-2 termino
+[16:12:03.137] trabajador-2 empieza: 49;eliminadores;4;PENDIENTE
+[16:12:03.521] trabajador-1 proceso: 48;poe;4;RECHAZADO
+[16:12:03.522] trabajador-1 termino
+[16:12:03.522] trabajador-1 empieza: 50;Routers;4;PENDIENTE
+[16:12:03.938] trabajador-2 proceso: 49;eliminadores;4;RECHAZADO
+[16:12:03.938] trabajador-2 termino
+[16:12:04.322] trabajador-1 proceso: 50;Routers;4;RECHAZADO
+[16:12:04.323] trabajador-1 termino
+[16:12:04.323] Todos los pedidos terminaron.
+[16:12:04.323] ===== RESUMEN DE PLANIFICACION =====
+[16:12:04.323] Politica utilizada: FIFO
+[16:12:04.324] Pedidos atendidos: 50
+[16:12:04.326] Espera promedio: 7236.24 ms
+[16:12:04.326] Espera maxima: 15024 ms
+[16:12:04.331] Pedido mas perjudicado: 50 | Producto: Routers | Cantidad: 4
+[16:12:04.331] ===== RESUMEN DANYNETWORK =====
+[16:12:04.331] Pedidos recibidos: 50
+[16:12:04.331] Confirmados segun inventario: 23
+[16:12:04.331] Rechazados segun inventario: 27
+[16:12:04.331] Confirmados registrados: 23
+[16:12:04.333] ===== INVENTARIO FINAL =====
+[16:12:04.339] eliminadores | Inicial: 12 | Confirmado: 11 | Esperado: 1 | Real: 1 | Descuadre: 0
+[16:12:04.339] conectores rj45 | Inicial: 8 | Confirmado: 8 | Esperado: 0 | Real: 0 | Descuadre: 0
+[16:12:04.339] poe | Inicial: 3 | Confirmado: 3 | Esperado: 0 | Real: 0 | Descuadre: 0
+[16:12:04.339] switches | Inicial: 10 | Confirmado: 10 | Esperado: 0 | Real: 0 | Descuadre: 0
+[16:12:04.339] Routers | Inicial: 6 | Confirmado: 6 | Esperado: 0 | Real: 0 | Descuadre: 0
+[16:12:04.339] camaras | Inicial: 4 | Confirmado: 3 | Esperado: 1 | Real: 1 | Descuadre: 0
+[16:12:04.339] ponchadoras | Inicial: 15 | Confirmado: 13 | Esperado: 2 | Real: 2 | Descuadre: 0
+[16:12:04.339] Cable de red | Inicial: 2 | Confirmado: 2 | Esperado: 0 | Real: 0 | Descuadre: 0
+[16:12:04.341] Senal de apagado recibida.
+[16:12:04.341] Servidor apagado.

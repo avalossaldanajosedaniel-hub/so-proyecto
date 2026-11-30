@@ -1262,3 +1262,104 @@ Con esta práctica comprendí que la memoria virtual y la memoria física no rep
 También pude identificar la importancia del heap para almacenar objetos, del stack para administrar las llamadas a métodos y las variables locales, y de las páginas que utiliza el sistema operativo para administrar la memoria.
 
 La medición permitió observar el comportamiento real del servidor DanyNetwork mientras procesaba pedidos concurrentemente mediante dos trabajadores.
+
+## Bloque 2. El catálogo en memoria
+
+### 1. Objetivo
+
+Optimizar la administración del inventario mediante un HashMap que permita cargar los productos una sola vez al iniciar el sistema, evitando consultar repetidamente el archivo de catálogo.
+
+### 2. Implementación
+
+Se creó la clase Producto.java con los siguientes atributos:
+- ID del producto.
+- Nombre.
+- Precio.
+- Existencia.
+
+Se modificó GestorInventario.java para utilizar:
+
+Map<String, Producto> catalogo = new HashMap<>();
+
+El método cargarDesde() lee el archivo de catálogo y almacena cada producto en memoria. También se incorporaron métodos para consultar precios y existencias, así como para realizar ventas manteniendo la sincronización entre hilos.
+
+Se conservó el funcionamiento de las ventas confirmadas y rechazadas.
+
+### 3. Prueba de funcionamiento
+
+Se ejecutó el servidor con la carga de 50 pedidos utilizada anteriormente.
+
+Resultados:
+- Pedidos procesados: 50.
+- Ventas confirmadas: 23.
+- Ventas rechazadas: 27.
+- Descuadres de inventario: 0.
+
+La prueba terminó correctamente y sin errores de ejecución.
+
+### 4. Comparación de catálogos
+
+| Indicador | Catálogo pequeño | Catálogo grande |
+|---|---:|---:|
+| Productos | 8 | 50,000 |
+| Archivo | catalogo.txt | catalogo_grande.txt |
+| Tamaño del archivo |  — | 1.4 MB |
+| Tiempo de carga | 8.452 ms | 165.614 ms |
+| VmRSS | 54,116 kB | 82,220 kB |
+
+### 5. Análisis del consumo de memoria
+
+El incremento observado de memoria residente fue:
+
+82,220 - 54,116 = 28,104 kB.
+
+Costo aproximado por producto:
+
+28,104 kB / 50,000 = 0.56208 kB por producto.
+
+Esto equivale aproximadamente a 575 bytes por producto.
+
+El archivo de texto ocupa aproximadamente 1.4 MB, mientras que la representación de los productos en memoria requiere espacio adicional debido a los objetos Producto, las cadenas de texto, las referencias y las estructuras internas del HashMap.
+
+### 6. Estimación de capacidad
+
+Tomando como referencia un presupuesto teórico de 2 GB para el catálogo:
+
+2,000,000 kB / 0.56208 kB = aproximadamente 3.56 millones de productos.
+
+Esta estimación es orientativa. El consumo real depende de la JVM, los nombres, los datos almacenados y el resto de la aplicación.
+
+### 7. Memoria general del sistema
+
+Durante la prueba con el catálogo grande se observó:
+
+- RAM total: 13 GiB.
+- RAM utilizada: 3.3 GiB.
+- RAM libre: 8.5 GiB.
+- RAM disponible: 10 GiB.
+- Swap utilizada: 0 B.
+
+### 8. Evidencias
+
+Se conservaron las mediciones en:
+
+- evidencias/memoria.txt
+- evidencias/memoria_servidor.txt
+
+El catálogo grande se generó en datos/catalogo_grande.txt con 50,000 registros.
+
+Comando para regenerarlo:
+
+for i in $(seq 1 50000); do
+    echo "$i;producto$i;$((RANDOM % 500 + 10)).50;$((RANDOM % 100))"
+done > datos/catalogo_grande.txt
+
+Este archivo es únicamente de prueba y no debe subirse al repositorio.
+
+### 9. Conclusión
+
+La implementación del catálogo en memoria permite consultar y actualizar las existencias directamente mediante un HashMap, evitando realizar lecturas repetidas del archivo durante las operaciones de venta.
+
+La prueba con 50,000 productos demostró que el catálogo puede cargarse en aproximadamente 165.614 ms. El consumo adicional de memoria fue de aproximadamente 28 MB respecto a la prueba con ocho productos.
+
+La solución mejora el acceso al inventario y permite administrar una cantidad considerable de productos sin necesidad de consultar continuamente el archivo de texto.

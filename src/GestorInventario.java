@@ -1,43 +1,44 @@
-
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
 public class GestorInventario {
 
-    private Map<String, Integer> existencias = new HashMap<>();
+    private final Map<String, Producto> catalogo = new HashMap<>();
 
     private int ventasConfirmadas = 0;
     private int ventasRechazadas = 0;
 
-    public synchronized void agregar(String producto, int cantidad) {
-        existencias.put(producto, cantidad);
+    public synchronized void agregar(String nombre, int cantidad) {
+        Producto producto = catalogo.get(nombre);
+
+        if (producto != null) {
+            producto.setExistencia(cantidad);
+        }
     }
 
-    // Semana 6: exclusion mutua.
-	// Protege la lectura, validacion y actualizacion del inventario.
-	public synchronized boolean vender(String producto, int cantidad) {
+    public synchronized boolean vender(String nombre, int cantidad) {
 
-        Integer disponible = existencias.get(producto);
+        Producto producto = catalogo.get(nombre);
 
-        if (disponible == null || cantidad <= 0) {
+        if (producto == null || cantidad <= 0) {
             ventasRechazadas++;
             return false;
         }
 
-        if (disponible >= cantidad) {
+        if (producto.getExistencia() >= cantidad) {
 
-            // Amplia la ventana de la condicion de carrera.
-           try { Thread.sleep(1);
-	} catch (InterruptedException e) {
-   	 Thread.currentThread().interrupt();
-   	 ventasRechazadas++;
-    	return false;
-	}
+            try {
+                Thread.sleep(1);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                ventasRechazadas++;
+                return false;
+            }
 
-            existencias.put(producto, disponible - cantidad);
+            producto.setExistencia(producto.getExistencia() - cantidad);
             ventasConfirmadas++;
             return true;
         }
@@ -46,47 +47,65 @@ public class GestorInventario {
         return false;
     }
 
-    public synchronized  int existencia(String producto) {
-        return existencias.getOrDefault(producto, 0);
+    public synchronized int existencia(String nombre) {
+        Producto producto = catalogo.get(nombre);
+        return producto == null ? 0 : producto.getExistencia();
+    }
+
+    public synchronized double precio(String nombre) {
+        Producto producto = catalogo.get(nombre);
+        return producto == null ? 0.0 : producto.getPrecio();
     }
 
     public synchronized int getVentasConfirmadas() {
         return ventasConfirmadas;
     }
 
-    public synchronized  int getVentasRechazadas() {
+    public synchronized int getVentasRechazadas() {
         return ventasRechazadas;
     }
 
-    public void cargarDesde(String archivo) throws IOException {
+    public synchronized void cargarDesde(String archivo) throws IOException {
 
-        try (BufferedReader lector = new BufferedReader(
-                new FileReader(archivo))) {
+        long inicio = System.nanoTime();
 
-            String linea;
+        catalogo.clear();
 
-            while ((linea = lector.readLine()) != null) {
+        for (String linea : Files.readAllLines(Path.of(archivo))) {
 
-                if (linea.trim().isEmpty()) continue;
-
-                String[] datos = linea.split(";");
-
-                if (datos.length != 4) continue;
-
-                String producto = datos[1].trim();
-                int cantidad = Integer.parseInt(datos[3].trim());
-
-                agregar(producto, cantidad);
+            if (linea.trim().isEmpty() || linea.trim().startsWith("#")) {
+                continue;
             }
+
+            String[] datos = linea.split(";");
+
+            if (datos.length != 4) {
+                continue;
+            }
+
+            int id = Integer.parseInt(datos[0].trim());
+            String nombre = datos[1].trim();
+            double precio = Double.parseDouble(datos[2].trim());
+            int existencia = Integer.parseInt(datos[3].trim());
+
+            Producto producto = new Producto(id, nombre, precio, existencia);
+            catalogo.put(nombre, producto);
         }
+
+        long fin = System.nanoTime();
+        double tiempoMs = (fin - inicio) / 1_000_000.0;
+
+        System.out.printf(
+            "Catálogo cargado: %d productos en %.3f ms%n",
+            catalogo.size(), tiempoMs
+        );
     }
 
-    public void mostrarInventario() {
-        for (Map.Entry<String, Integer> producto :
-                existencias.entrySet()) {
-
-            System.out.println(producto.getKey()
-                    + ": " + producto.getValue());
+    public synchronized void mostrarInventario() {
+        for (Producto producto : catalogo.values()) {
+            System.out.println(
+                producto.getNombre() + ": " + producto.getExistencia()
+            );
         }
     }
 }

@@ -16,3 +16,41 @@ Threads:	8
                total       usado       libre  compartido   búf/caché  disponible
 Mem:            13Gi       3.0Gi       9.0Gi        36Mi       1.8Gi        10Gi
 Inter:         2.0Gi          0B       2.0Gi
+
+==================================================
+SEMANA 11 - BLOQUE 2: CATALOGO EN MEMORIA
+==================================================
+
+Catalogo pequeno:
+Archivo: datos/catalogo.txt
+Productos: 8
+Tiempo de carga: 8.452 ms
+VmRSS: 54116 kB
+
+Catalogo grande:
+Archivo: datos/catalogo_grande.txt
+Productos: 50000
+Tamano del archivo: 1.4 MB
+VmRSS: 82220 kB
+VmSize: 7155112 kB
+Fallos menores: 9877
+Fallos mayores: 1
+Uso de RAM: 0.5 %
+
+Incremento estimado de memoria:
+82220 - 54116 = 28104 kB
+
+Costo aproximado por producto:
+28104 kB / 50000 = 0.56208 kB
+Aproximadamente 575 bytes por producto.
+
+Memoria general con catalogo grande:
+RAM total: 13 GiB
+RAM utilizada: 3.3 GiB
+RAM libre: 8.5 GiB
+RAM disponible: 10 GiB
+Swap utilizada: 0 B
+
+Estimacion teorica con 2 GB:
+Aproximadamente 3.7 millones de productos.
+Esta cifra es orientativa y depende del entorno Java y los datos.

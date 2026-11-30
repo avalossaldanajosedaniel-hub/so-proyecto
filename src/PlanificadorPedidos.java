@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -9,47 +10,90 @@ public class PlanificadorPedidos {
     private final List<Pedido> cola = new ArrayList<>();
     private final Politica politica;
 
-    // Estadisticas para poder comparar las dos politicas.
+    private boolean cerrado = false;
+
+    
+
+    // Estadisticas para comparar ambas politicas
     private long esperaTotal = 0;
+    private long esperaMaxima = 0;
     private int atendidos = 0;
+    private Pedido masPerjudicado = null;
 
     public PlanificadorPedidos(Politica politica) {
         this.politica = politica;
     }
 
+    // Agregar pedidos a la cola
     public synchronized void encolar(Pedido p) {
         cola.add(p);
-        notifyAll();          // despierta a un hilo que este esperando trabajo
+        notifyAll();
     }
 
-    // Saca el siguiente pedido segun la politica. Se bloquea si no hay.
-    public synchronized Pedido siguiente() throws InterruptedException {
+    // Obtener el siguiente pedido segun la politica
+    public synchronized Pedido siguiente()
+            throws InterruptedException {
 
-        while (cola.isEmpty()) {
-            wait();           // espera PASIVA: no gasta CPU
-        }
+        // Espera pasiva cuando la cola esta vacia
+	while (cola.isEmpty() && !cerrado) {
+	    wait();
+	}
 
-        Pedido elegido;
+	if (cola.isEmpty() && cerrado) {
+	    return null;
+	}
+		Pedido elegido;
 
-        if (politica == Politica.FIFO) {
-            // TODO: el primero que llego. pista: cola.remove(0)
-            elegido = null;
-        } else {
-            // TODO: el mas corto primero.
-            //       "Mas corto" en tu dominio = el de menor cantidad.
-            //       pista: cola.stream().min(Comparator.comparingInt(Pedido::getCantidad))
-            elegido = null;
-        }
-
+	if (politica == Politica.FIFO) {
+    	elegido = cola.get(0);
+	} else {
+    	elegido = cola.stream()
+        	    .min(Comparator.comparingInt(Pedido::getCantidad))
+        	    .get();
+	}
+        // Retirar el pedido seleccionado
         cola.remove(elegido);
-        esperaTotal += System.currentTimeMillis() - elegido.getHoraLlegada();
+
+        // Calcular el tiempo de espera
+        long espera = System.currentTimeMillis()
+                - elegido.getHoraLlegada();
+
+        esperaTotal += espera;
         atendidos++;
+
+        // Registrar el pedido que mas espero
+        if (masPerjudicado == null
+                || espera > esperaMaxima) {
+            esperaMaxima = espera;
+            masPerjudicado = elegido;
+        }
+
         return elegido;
     }
 
-    public synchronized int pendientes() { return cola.size(); }
+    public synchronized int pendientes() {
+        return cola.size();
+    }
+   public synchronized void cerrar() {
+    cerrado = true;
+    notifyAll();
+	}
+
+    public synchronized int getAtendidos() {
+        return atendidos;
+    }
+
+    public synchronized long getEsperaMaxima() {
+        return esperaMaxima;
+    }
+
+    public synchronized Pedido getMasPerjudicado() {
+        return masPerjudicado;
+    }
 
     public synchronized double esperaPromedio() {
-        return atendidos == 0 ? 0 : (double) esperaTotal / atendidos;
+        return atendidos == 0
+                ? 0
+                : (double) esperaTotal / atendidos;
     }
 }

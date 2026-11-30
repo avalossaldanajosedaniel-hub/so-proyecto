@@ -18,6 +18,9 @@ public class ServidorPedidos {
 
     static int contador = 0;
 
+    static PlanificadorPedidos planificador;    
+    static PlanificadorPedidos.Politica politica;
+
     // Inventario compartido entre todos los hilos.
     static GestorInventario inventario = new GestorInventario();
 
@@ -31,6 +34,17 @@ public class ServidorPedidos {
         // Cargar el inventario antes de iniciar los hilos.
         inventario.cargarDesde("datos/catalogo.txt");
 
+	politica = PlanificadorPedidos.Politica.FIFO;	
+
+
+	if (args.length > 0 && args[0].equalsIgnoreCase("SJF")) {
+	    politica = PlanificadorPedidos.Politica.SJF;
+	}
+
+	planificador = new PlanificadorPedidos(politica);
+
+	registrar("Politica utilizada: " + politica);
+
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             apagando = true;
             registrar("Senal de apagado recibida.");
@@ -42,6 +56,36 @@ public class ServidorPedidos {
         registrar("Servidor de " + NEGOCIO + " listo. PID " + pid);
         registrar("Inventario cargado desde datos/catalogo.txt");
         registrar("Formato: ID;PRODUCTO;CANTIDAD");
+
+	int trabajadores = 2;
+
+	for (int i = 0; i < trabajadores; i++) {
+
+	    final int id = i + 1;
+
+	    Thread hilo = new Thread(() -> {
+
+	        while (true) {
+	            try {
+	                Pedido p = planificador.siguiente();
+
+	                if (p == null) {
+	                    return;
+	                }
+
+	                atender(p, id);
+	
+	            } catch (InterruptedException e) {
+	                Thread.currentThread().interrupt();
+	                return;
+	            }
+	        }
+
+	    }, "trabajador-" + id);
+
+	    hilos.add(hilo);
+	    hilo.start();
+	}
 
         // Leer pedidos desde la consola o tuberia anonima.
         try (BufferedReader entrada = new BufferedReader(
@@ -85,7 +129,10 @@ public class ServidorPedidos {
             }
         }
 
+
         // Esperar a todos los hilos antes de mostrar el resumen.
+	planificador.cerrar();
+
         for (Thread hilo : hilos) {
             hilo.join();
         }
@@ -94,81 +141,89 @@ public class ServidorPedidos {
         mostrarResumen();
     }
 
-    static void recibirPedido(String linea) {
+static void recibirPedido(String linea) {
+
+    try {
+        String[] campos = linea.split(";", -1);
+
+        if (campos.length != 3) {
+            registrar("Formato incorrecto");
+            return;
+        }
+
+        int id = Integer.parseInt(campos[0].trim());
+        String producto = campos[1].trim();
+        int cantidad = Integer.parseInt(campos[2].trim());
+
+        if (producto.isEmpty() || cantidad <= 0) {
+            registrar("Datos incorrectos");
+            return;
+        }
+
+        Pedido pedido = new Pedido(id, producto, cantidad);
 
         contador++;
 
-        final String datos = linea.trim();
-        final int numero = contador;
+        planificador.encolar(pedido);
 
-        Thread hilo = new Thread(
-                () -> atender(datos, numero),
-                "pedido-" + numero
-        );
+        registrar("Recibido pedido " + id
+                + ". Pendientes: " + planificador.pendientes());
 
-        hilos.add(hilo);
-        hilo.start();
-
-        registrar("Recibido pedido " + numero
-                + ". Hilos vivos: " + Thread.activeCount());
+    } catch (NumberFormatException e) {
+        registrar("Datos numericos incorrectos");
     }
+}
+static void atender(Pedido pedido, int numero)
+        throws InterruptedException {
 
-    static void atender(String linea, int numero) {
+    String nombreHilo = Thread.currentThread().getName();
 
-        String nombreHilo = Thread.currentThread().getName();
+    registrar(nombreHilo + " empieza: " + pedido);
 
-        registrar(nombreHilo + " empieza: " + linea);
+    Thread.sleep(200L * pedido.getCantidad());
 
-        try {
-            String[] campos = linea.split(";", -1);
+    boolean vendido = inventario.vender(
+            pedido.getProducto(),
+            pedido.getCantidad()
+    );
 
-            if (campos.length != 3) {
-                registrar(nombreHilo + ": formato incorrecto");
-                return;
-            }
+    if (vendido) {
+        pedido.setEstado("CONFIRMADO");
 
-            int id = Integer.parseInt(campos[0].trim());
-            String producto = campos[1].trim();
-            int cantidad = Integer.parseInt(campos[2].trim());
-
-            if (producto.isEmpty() || cantidad <= 0) {
-                registrar(nombreHilo + ": datos incorrectos");
-                return;
-            }
-
-            Pedido pedido = new Pedido(id, producto, cantidad);
-
-            // SECCION CRITICA DE LA SEMANA 5:
-            // Varios hilos llaman al mismo inventario.
-            // No se sincroniza para demostrar el descuadre.
-            boolean vendido = inventario.vender(
-                    pedido.getProducto(),
-                    pedido.getCantidad()
-            );
-
-            if (vendido) {
-                pedido.setEstado("CONFIRMADO");
-
-                // Solo sincronizamos el registro de evidencia.
-                // NO sincronizamos la venta del inventario.
-                synchronized (confirmados) {
-                    confirmados.add(pedido);
-                }
-
-            } else {
-                pedido.setEstado("RECHAZADO");
-            }
-
-            registrar(nombreHilo + " proceso: " + pedido);
-
-        } catch (NumberFormatException e) {
-            registrar(nombreHilo + ": datos numericos incorrectos");
+        synchronized (confirmados) {
+            confirmados.add(pedido);
         }
 
-        registrar(nombreHilo + " termino");
+    } else {
+        pedido.setEstado("RECHAZADO");
     }
 
+    registrar(nombreHilo + " proceso: " + pedido);
+    registrar(nombreHilo + " termino");
+}
     static void mostrarResumen() {
+	registrar("===== RESUMEN DE PLANIFICACION =====");
+
+registrar("Politica utilizada: " + politica);
+
+registrar("Pedidos atendidos: "
+        + planificador.getAtendidos());
+
+registrar("Espera promedio: "
+        + planificador.esperaPromedio() + " ms");
+
+registrar("Espera maxima: "
+        + planificador.getEsperaMaxima() + " ms");
+
+Pedido perjudicado = planificador.getMasPerjudicado();
+
+if (perjudicado != null) {
+
+    registrar("Pedido mas perjudicado: "
+            + perjudicado.getId()
+            + " | Producto: " + perjudicado.getProducto()
+            + " | Cantidad: " + perjudicado.getCantidad());
+}
 
         registrar("===== RESUMEN DANYNETWORK =====");
         registrar("Pedidos recibidos: " + contador);

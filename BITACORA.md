@@ -1103,3 +1103,83 @@ permiten determinar si el rendimiento del servidor
 es óptimo. Para ello sería necesario analizar
 también el consumo de CPU y los tiempos de respuesta.
 
+#### 6. Implementación práctica: planificador FIFO y SJF
+
+**Objetivo:**
+
+Implementar un planificador de pedidos en Java utilizando las políticas FIFO y SJF, incorporando sincronización entre hilos mediante `wait()` y `notifyAll()`, y comparar los tiempos de espera obtenidos durante el procesamiento de pedidos.
+
+**Desarrollo:**
+
+Se modificó el servidor `ServidorPedidos.java` para incorporar la clase `PlanificadorPedidos.java`, encargada de administrar una cola de pedidos pendientes.
+
+Se implementaron dos políticas:
+
+- **FIFO:** atiende los pedidos respetando el orden de llegada.
+- **SJF:** selecciona primero el pedido que tiene la menor cantidad de unidades por procesar.
+
+Para realizar el procesamiento se utilizaron dos trabajadores concurrentes.
+
+También se incorporaron mecanismos de sincronización:
+
+- `synchronized` para proteger las operaciones sobre la cola.
+- `wait()` para suspender a los trabajadores cuando no existen pedidos disponibles.
+- `notifyAll()` para despertar a los trabajadores cuando llegan nuevos pedidos.
+- `cerrar()` para notificar el cierre del planificador y permitir que los trabajadores terminen correctamente.
+
+**Pruebas iniciales:**
+
+Se realizaron pruebas con cinco pedidos para comprobar el funcionamiento de ambas políticas.
+
+| Métrica | FIFO | SJF |
+|---|---:|---:|
+| Pedidos atendidos | 5 | 5 |
+| Espera promedio | 485.4 ms | 412.2 ms |
+| Espera máxima | 1011 ms | 1008 ms |
+
+Estas pruebas permitieron comprobar que ambas políticas procesaban los pedidos y generaban sus estadísticas.
+
+**Prueba comparativa con 50 pedidos:**
+
+Para realizar una comparación más justa, se generó un archivo con 50 pedidos aleatorios y se utilizó la misma carga de trabajo para ejecutar ambas políticas.
+
+Archivo de entrada: `evidencias/carga50.txt`
+
+Resultados:
+
+| Métrica | FIFO | SJF |
+|---|---:|---:|
+| Pedidos atendidos | 50 | 50 |
+| Espera promedio | 7238.06 ms | 5645.16 ms |
+| Espera máxima | 15026 ms | 14850 ms |
+
+**Análisis de resultados:**
+
+En esta ejecución, FIFO obtuvo un tiempo de espera promedio de 7238.06 ms, mientras que SJF registró 5645.16 ms.
+
+La diferencia fue de 1592.90 ms, lo que representa una reducción aproximada del 22 % en la espera promedio utilizando SJF.
+
+En cuanto a la espera máxima, FIFO registró 15026 ms y SJF 14850 ms, por lo que también se presentó una ligera mejora con SJF.
+
+El pedido más perjudicado fue diferente en cada política: el pedido 50 en FIFO y el pedido 41 en SJF.
+
+Los resultados muestran que SJF puede reducir el tiempo de espera promedio al favorecer los pedidos de menor duración. Sin embargo, los pedidos más grandes pueden permanecer esperando durante más tiempo.
+
+**Conclusión:**
+
+La implementación permitió comprobar en la práctica las diferencias entre las políticas FIFO y SJF.
+
+FIFO conserva el orden de llegada, mientras que SJF favorece los trabajos de menor duración. En la prueba de 50 pedidos, SJF obtuvo un mejor tiempo de espera promedio.
+
+También se comprobó el funcionamiento de dos trabajadores concurrentes y de los mecanismos de sincronización utilizados para administrar la cola.
+
+Por último, se observó que una política de planificación puede mejorar determinados indicadores de rendimiento, pero no necesariamente beneficia por igual a todos los pedidos.
+
+**Archivos de evidencia:**
+
+- `src/PlanificadorPedidos.java`
+- `src/ServidorPedidos.java`
+- `evidencias/carga50.txt`
+- `evidencias/fifo50.txt`
+- `evidencias/sjf50.txt`
+- `evidencias/planificacion.txt`

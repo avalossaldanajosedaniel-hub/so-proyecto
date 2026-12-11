@@ -56,3 +56,32 @@ cómo se comunican su generador y su servidor sin memoria compartida.
 Fijar el dominio en el README, agregar `evidencias/deadlock.txt` y
 `evidencias/senales.txt`, y ordenar la bitácora en una sola sección por
 semana sin duplicados.
+
+## Revision 2 (semana 14)
+
+| Instrumento | Peso | Nivel |
+|---|---|---|
+| Evidencias | 50% | Suficiente |
+| BITACORA.md | 30% | Suficiente |
+| Preguntas | 20% | Insuficiente |
+
+### Evidencias
+
+El servidor corre y llegaste hasta la semana 11: planificador con FIFO y SJF y sus
+estadísticas, catálogo en memoria y la medición de memoria. Faltan las semanas 12 y 13:
+no hay `BufferPedidos` (la cola sigue sin límite), ni recibos, ni `datos/pedidos.log`, ni
+`evidencias/buffer.txt` o `strace.txt`. Es la descripción de Suficiente de la guía.
+
+### BITACORA.md
+
+Semanas 10 y 11 bien trabajadas (la 10 es de las más largas del grupo, con tus tablas
+FIFO y SJF); faltan la 12 y la 13.
+
+### Preguntas
+
+- S10-01 (qué es el quantum y qué pasaría sin él): **incorrecta**. Es la rebanada de
+  tiempo de CPU que un hilo puede usar antes de que el planificador se la quite; sin
+  quantum, un proceso con un ciclo infinito acapararía la CPU.
+- S10-06 (inanición: el pedido que la sufrió en tu sistema): no la pudiste mostrar. Lo
+  esperado: un pedido largo que con SJF siempre queda atrás; en tu salida, el pedido con
+  la espera máxima.

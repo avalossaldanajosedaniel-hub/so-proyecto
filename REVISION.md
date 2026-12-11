@@ -85,3 +85,51 @@ FIFO y SJF); faltan la 12 y la 13.
 - S10-06 (inanición: el pedido que la sufrió en tu sistema): no la pudiste mostrar. Lo
   esperado: un pedido largo que con SJF siempre queda atrás; en tu salida, el pedido con
   la espera máxima.
+
+### Calificacion final
+
+| Rubro | Peso | Calificación |
+|---|---|---|
+| **Prácticas** | **35%** | **71.76** |
+| Revisión 1 (semana 9) | 33% | 68.00 |
+| Revisión 1: evidencias | 50% | 60.00 (Suficiente) |
+| Revisión 1: bitácora | 30% | 60.00 (Suficiente) |
+| Revisión 1: preguntas | 20% | 100.00 (Excelente) |
+| Revisión 2 (semana 14) | 34% | 48.00 |
+| Revisión 2: evidencias | 50% | 60.00 (Suficiente) |
+| Revisión 2: bitácora | 30% | 60.00 (Suficiente) |
+| Revisión 2: preguntas | 20% | 0.00 (Insuficiente) |
+| Revisión 3 (semana 17) | 33% | 100.00 |
+| **Proyecto integrador** | **50%** | **79.71** |
+| Revisión 1 (semana 9) | 33% | 29.00 |
+| Revisión 1: evidencias del equipo | 45% | 0.00 (Insuficiente) |
+| Revisión 1: bitácora del equipo | 25% | 0.00 (Insuficiente) |
+| Revisión 1: tus preguntas | 20% | 100.00 (Excelente) |
+| Revisión 1: autoevaluación de tus compañeros | 10% | 90.00 |
+| Revisión 2 (semana 14) | 34% | 60.00 |
+| Revisión 2: evidencias del equipo | 45% | 80.00 (Bueno) |
+| Revisión 2: bitácora del equipo | 25% | 60.00 (Suficiente) |
+| Revisión 2: tus preguntas | 20% | 0.00 (Insuficiente) |
+| Revisión 2: autoevaluación de tus compañeros | 10% | 90.00 |
+| Revisión 3 (semana 17) | 33% | 100.00 |
+| Asistencia | 10% | 100.00 |
+| Actividades integradoras | 5% | 100.00 |
+| **Final** | | **79.97** |
+
+```
+Prácticas  = 0.33 * Revisión 1 + 0.34 * Revisión 2 + 0.33 * Revisión 3
+           = 0.33 * 68.00 + 0.34 * 48.00 + 0.33 * 100.00 = 71.76
+
+Integrador = la mayor de estas dos:
+  con las 3 revisiones: 0.33 * 29.00 + 0.34 * 60.00 + 0.33 * 100.00 = 62.97
+  sin la revisión 1:    (0.34 * 60.00 + 0.33 * 100.00) / 0.67 = 79.71
+           = 79.71
+
+Final = 0.35 * Prácticas + 0.50 * Proyecto integrador
+      + 0.10 * Asistencia + 0.05 * Actividades integradoras
+
+Final = 0.35 * 71.76 + 0.50 * 79.71 + 0.10 * 100.00 + 0.05 * 100.00
+      = 79.97
+```
+
+En el integrador, las preguntas que cuentan son las tuyas (las mismas de tus prácticas), no las de tus compañeros. Y se toma la mejor de las dos opciones: con la revisión 1 o sin ella.
